@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign programs = site.programs | sort: "order" %}
+<section class="hero">
+  <p class="lead">{{ site.description }} Seven programs, one music library.</p>
+  <h1 class="sr">DeckCast: {{ site.tagline }}</h1>
+  <ul class="verbs">
+    {% for p in programs %}{% if p.verb %}<li style="--bright: {{ p.bright }}; --ink: {{ p.ink }}">
+      <a class="verb-{{ p.slug }}" href="{{ p.url }}"><b>{{ p.verb }}.</b> <span><strong>{{ p.title }}</strong> {{ p.summary }}</span></a>
+    </li>{% endif %}{% endfor %}
+  </ul>
+  <div class="deck" aria-hidden="true">
+    {% include picture.html path="/assets/marks/deckcast" ext="svg" alt="" class="m m-rest" size="500" %}
+    {% for p in programs %}{% if p.verb %}{% assign mark = "/assets/marks/" | append: p.slug %}{% assign cls = "m m-" | append: p.slug %}{% include picture.html path=mark ext="svg" alt="" class=cls size="500" %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section id="today">
+  <h2>What you can try today</h2>
+  <p class="lead">DeckCast is new, and no program has a stable release. Do not use it on air or for an event without a second system.</p>
+  {% for p in programs %}{% if p.does %}
+  <article class="try{% if p.shot %} with-shot{% endif %}" style="--bright: {{ p.bright }}; --ink: {{ p.ink }}">
+    <div>
+      <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+      <p>{{ p.lead }}</p>
+      <p class="act"><a class="button" href="{{ p.action.url }}">{{ p.action.label }}</a> <span class="state">{{ p.state }}</span></p>
+    </div>
+    {% if p.shot %}{% include screenshot.html program=p %}{% endif %}
+  </article>
+  {% endif %}{% endfor %}
+</section>
+
+<section class="why">
+  <h2>One library for the whole house</h2>
+  <p>Rip a CD in Dub, correct its tags in Label, and play it in Air. The programs share one music library, so you do each task one time. You can also use each program alone.</p>
+  <p>DeckCast runs on Windows, Linux and macOS. It costs nothing, and its source code is open to everybody.</p>
+</section>

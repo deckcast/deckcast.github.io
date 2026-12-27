@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<section class="intro">
+  <div>
+    <h1>DeckCast <span>{{ page.title }}</span></h1>
+    <p class="lead">{{ page.lead }}</p>
+    <p class="act"><a class="button" href="{{ page.action.url }}">{{ page.action.label }}</a> <span class="state">{{ page.state }}</span></p>
+  </div>
+  {% if page.verb %}{% assign mark = "/assets/marks/" | append: page.slug %}{% else %}{% assign mark = "/assets/marks/deckcast" %}{% endif %}
+  {% include picture.html path=mark ext="svg" alt="" class="mark" size="300" %}
+</section>
+{% if page.shot %}{% include screenshot.html program=page %}{% endif %}
+<div class="facts">
+  {% if page.does %}<section>
+    <h2>What it does</h2>
+    <ul>{% for item in page.does %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>{% endif %}
+  <section>
+    <h2>{% if page.does %}Before you start{% else %}Can I try it?{% endif %}</h2>
+    <p>{{ page.note }}</p>
+    {% if page.planned %}<h2>What comes next</h2>
+    <ul>{% for item in page.planned %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    <h2>Read more</h2>
+    <ul class="links">
+      {% for l in page.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+      <li><a href="{{ site.github }}/{{ page.slug }}">Source code</a></li>
+    </ul>
+  </section>
+</div>
