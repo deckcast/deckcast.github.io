@@ -1,0 +1,20 @@
+# The settings of the DeckCast website. GitHub Pages builds the site with Jekyll from the main branch.
+title: DeckCast
+tagline: Dub. Tag. Mix. Sing. Cast. Roll. Keep.
+description: Free, open source software for radio stations, clubs, karaoke nights and TV channels.
+url: https://deckcast.github.io
+github: https://github.com/deckcast
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+collections:
+  programs:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: {type: programs}
+    values: {layout: program}
+  - scope: {path: ""}
+    values: {image: /assets/images/air-dark.webp}
+exclude: [README.md, docs, Gemfile, Gemfile.lock, LICENSE, vendor]

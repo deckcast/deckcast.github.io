@@ -1,0 +1,5 @@
+{%- comment -%} A picture for dark and light mode. Parameters: path (without the "-dark" part and the extension), ext, alt, class. {%- endcomment -%}
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="{{ include.path }}-light.{{ include.ext }}">
+  <img src="{{ include.path }}-dark.{{ include.ext }}" alt="{{ include.alt }}"{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.size %} width="{{ include.size }}" height="{{ include.size }}"{% endif %}>
+</picture>

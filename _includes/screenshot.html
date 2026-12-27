@@ -1,0 +1,8 @@
+{%- comment -%} The screenshot of a program. Parameter: program. A program with "one" has one picture for the two modes. {%- endcomment -%}
+{%- assign p = include.program -%}
+{%- assign base = "/assets/images/" | append: p.shot -%}
+{%- if p.one -%}
+<img class="shot" src="{{ base }}-dark.webp" alt="{{ p.alt }}" loading="lazy">
+{%- else -%}
+{% include picture.html path=base ext="webp" alt=p.alt class="shot" %}
+{%- endif -%}

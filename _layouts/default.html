@@ -1,0 +1,33 @@
+{%- assign programs = site.programs | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/assets/icons/{% if page.collection == 'programs' and page.verb %}{{ page.slug }}{% else %}deckcast{% endif %}.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  {% seo %}
+</head>
+<body{% if page.bright %} style="--bright: {{ page.bright }}; --ink: {{ page.ink }}"{% endif %}>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <a class="home" href="/">{% include picture.html path="/assets/brand/lockup" ext="svg" alt="DeckCast" %}</a>
+    <nav aria-label="Site">
+      <a href="/#today">Try it</a>
+      <a href="{{ site.github }}">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer>
+    <nav aria-label="Programs">
+      {% for p in programs %}<a href="{{ p.url }}">{{ p.title }}</a>
+      {% endfor %}
+    </nav>
+    <p>DeckCast is free software under the GNU GPL, version 3 or later. <a href="{{ site.github }}">Source code</a> · <a href="https://github.com/deckcast/brand">Logos and colors</a></p>
+  </footer>
+</body>
+</html>
